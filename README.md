@@ -15,11 +15,11 @@ Trabalhei no projeto durante meu estágio, entre 2024 e 2025, numa equipe que, a
 | --- | --- |
 | Front-end | Next.js 14 (App Router), React 18, TypeScript |
 | Back-end | Node.js, NestJS, TypeScript |
-| Dados | TanStack Query, Axios, API REST própria hospedada no Azure e API pública do Banco Central (SGS) |
+| Dados | TanStack Query, Axios, API REST própria e API pública do Banco Central (SGS) |
 | UI | Tailwind CSS, MUI 5 (Data Grid, Date Pickers), Ant Design |
 | Gráficos | TradingView Lightweight Charts, ApexCharts, Ant Design Charts, D3 |
 | Datas e números | Day.js, date-fns, IMask, react-number-format |
-| Entrega | Docker, Azure Pipelines → Docker Hub → Azure Web App for Containers; Husky nos commits |
+| Entrega | Firebase em produção; Docker e Azure Pipelines no ambiente de homologação; Husky nos commits |
 
 ## Como o front está organizado
 
@@ -124,7 +124,7 @@ Assim, as telas de cadastro reaproveitam um único tratamento de erro.
 ## Como era o trabalho
 
 - O trabalho acontecia em branches de feature, e cada entrega passava por revisão em pull request antes do merge na `main`.
-- O deploy era contínuo: cada push na branch de homologação gerava uma imagem Docker e a publicava no Azure.
+- O deploy era contínuo: cada push na branch de homologação gerava uma imagem Docker e a publicava no Azure, onde as entregas eram validadas antes de ir para produção no Firebase.
 - As mudanças eram discutidas em reuniões periódicas com a equipe e ajustadas a partir dos retornos de revisão.
 
 ## O que eu aprendi
