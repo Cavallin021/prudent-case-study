@@ -13,7 +13,8 @@ Trabalhei no projeto durante meu estágio, entre 2024 e 2025, numa equipe que, a
 
 | Camada | Tecnologias |
 | --- | --- |
-| Framework | Next.js 14 (App Router), React 18, TypeScript |
+| Front-end | Next.js 14 (App Router), React 18, TypeScript |
+| Back-end | Node.js, NestJS, TypeScript |
 | Dados | TanStack Query, Axios, API REST própria hospedada no Azure e API pública do Banco Central (SGS) |
 | UI | Tailwind CSS, MUI 5 (Data Grid, Date Pickers), Ant Design |
 | Gráficos | TradingView Lightweight Charts, ApexCharts, Ant Design Charts, D3 |
@@ -83,7 +84,7 @@ A calculadora é um assistente em etapas. Ele pergunta o prazo, o aporte, a infl
 
 ## Back-end: carteiras, ativos e notícias
 
-Desenvolvi esses três módulos no back-end. Não tenho mais acesso a esse código, então descrevo o que construí pelo contrato que o front consome.
+Desenvolvi esses três módulos no back-end, em NestJS. Não tenho mais acesso a esse código, então descrevo o que construí pelo contrato que o front consome.
 
 **Carteiras.** Cada usuário autenticado gerencia as próprias carteiras.
 
