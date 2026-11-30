@@ -1,8 +1,11 @@
-# Prudent Investor: área logada de análise e simulação de carteiras
+# Prudent Investor: plataforma de análise e simulação de carteiras
 
 Plataforma web de análise de investimentos para o investidor pessoa física. Ela reúne cotações e indicadores de ações, BDRs, FIIs, fundos, Tesouro Direto, criptomoedas e commodities. Na área logada, o investidor cadastra suas carteiras, analisa empresas e simula o desempenho da carteira.
 
-Trabalhei no front-end durante meu estágio, de dezembro de 2024 a abril de 2025, numa equipe que, ao longo do projeto, teve seis desenvolvedores. Fiquei responsável principalmente pela **área logada**: dashboard de análise fundamentalista e técnica, simulações de carteira (backtest e Monte Carlo) e cadastro de ativos.
+Trabalhei no projeto durante meu estágio, entre 2024 e 2025, numa equipe que, ao longo do projeto, teve seis desenvolvedores. Atuei nas duas pontas:
+
+- **No front-end**, fiquei com a área logada: dashboard de análise fundamentalista e técnica, simulações de carteira (backtest e Monte Carlo) e cadastro de ativos.
+- **No back-end**, desenvolvi os módulos de carteiras, ativos e notícias.
 
 > **Sobre este repositório.** O produto foi vendido, e o direito de uso do código e da marca pertence ao cliente. Por isso, aqui não há código-fonte nem link para o sistema em produção. Este documento descreve o problema, as decisões e a minha participação.
 
@@ -28,7 +31,8 @@ flowchart LR
   L --> C[Carteiras e<br/>cadastro de ativos]
   L --> K[Calculadora de<br/>independência financeira]
   P & D & S & C --> SV[Camada de services<br/>um módulo por domínio]
-  SV --> API[(API Prudent)]
+  SV --> API[(API de mercado<br/>cotações, indicadores, notícias)]
+  SV --> AL[(API da área logada<br/>carteiras e ativos)]
   S --> BCB[(API do Banco Central<br/>série Selic)]
 ```
 
@@ -76,6 +80,45 @@ Tela por ticker com várias abas:
 ### Calculadora de independência financeira
 
 A calculadora é um assistente em etapas. Ele pergunta o prazo, o aporte, a inflação esperada e a renda desejada, e calcula a taxa necessária pelo método de Newton-Raphson. Nela, implementei a **máscara monetária** dos campos em reais e refiz o comportamento e a aparência dos botões de navegação entre as etapas.
+
+## Back-end: carteiras, ativos e notícias
+
+Desenvolvi esses três módulos no back-end. Não tenho mais acesso a esse código, então descrevo o que construí pelo contrato que o front consome.
+
+**Carteiras.** Cada usuário autenticado gerencia as próprias carteiras.
+
+| Rota | O que faz |
+| --- | --- |
+| `POST /wallets` | Cria uma carteira com um nome. |
+| `GET /wallets` | Lista as carteiras do usuário, com os ativos de cada uma e o valor total. |
+| `GET /wallets/:id` | Detalha uma carteira. |
+
+**Ativos.** `POST /assets` registra uma posição numa carteira: código, quantidade e preço médio. O mesmo modelo atende a cinco classes de ativo:
+
+- ações;
+- BDRs;
+- FIIs;
+- criptomoedas;
+- renda fixa, que tem campos próprios:
+  - tipo (pré-fixado, pós-fixado ou híbrido);
+  - indexador;
+  - percentual contratado;
+  - data de vencimento.
+
+**Notícias.** Duas rotas atendem o portal de notícias e os destaques da home:
+
+- `GET /news/search` faz a busca paginada:
+  - filtra por título, categoria e descrição;
+  - aceita ordenação configurável, por padrão as mais recentes primeiro;
+  - devolve os itens junto com os metadados de paginação (total, página atual, tamanho e total de páginas).
+- `GET /news/:id` traz a matéria completa, com conteúdo, categoria e imagem.
+
+**Erros padronizados.** As três APIs seguem a mesma convenção:
+
+- `400` traz a lista de erros de validação, que o front mostra campo a campo;
+- `404` indica recurso inexistente.
+
+Assim, as telas de cadastro reaproveitam um único tratamento de erro.
 
 ## Como era o trabalho
 
